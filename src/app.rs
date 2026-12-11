@@ -61,7 +61,7 @@ pub fn run(config: Config) -> Result<()> {
 }
 
 /// Output rate of the PC speaker.
-const AUDIO_RATE: u32 = 44_100;
+const AUDIO_RATE: u32 = game_toolkit_dosvideo::speaker::SPEAKER_RATE;
 
 /// PC speaker samples handed from the emulation to the audio thread.
 ///
@@ -260,7 +260,7 @@ impl Game for Runner {
         let mut m = self.machine.borrow_mut();
         if let Some((q, _)) = &self.audio {
             self.audio_buf.clear();
-            m.dos.speaker_render(AUDIO_RATE, &mut self.audio_buf);
+            m.dos.speaker_render(&mut self.audio_buf);
             q.push(&self.audio_buf);
             let underruns = q.take_underruns();
             if underruns > 0 {

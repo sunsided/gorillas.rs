@@ -720,9 +720,9 @@ dependencies = [
 
 [[package]]
 name = "game-toolkit"
-version = "0.11.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91d2c9c94b8ba424e41dd21c2bfc4d1c773e84b49e8e8347cc56df8f3ff47fd9"
+checksum = "ad6b81f7e7cdf09109884ed56fb9c43cf4c06829ed0fab3e4208cd4e50c91929"
 dependencies = [
  "anyhow",
  "game-toolkit-assets",
@@ -735,9 +735,9 @@ dependencies = [
 
 [[package]]
 name = "game-toolkit-assets"
-version = "0.11.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d03ba9c2e88c15f475fee3edab85c880f381dd92880e8e3fd1390aaf78f0ec7f"
+checksum = "8696cf3f3aad2b4ee3c831d0f125f6557619cf50cb7de02dc9cde3306441dfb6"
 dependencies = [
  "anyhow",
  "js-sys",
@@ -750,9 +750,9 @@ dependencies = [
 
 [[package]]
 name = "game-toolkit-audio"
-version = "0.11.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0ad71efa39c8170faa6e19d5e40045a38a532648bacfeaf6958d0bcd0185ec6a"
+checksum = "3680a2916a8523dde265e819f46775ae577e3abf85006b8f73291d460a888b2d"
 dependencies = [
  "anyhow",
  "kira",
@@ -761,9 +761,9 @@ dependencies = [
 
 [[package]]
 name = "game-toolkit-core"
-version = "0.11.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "078f1558569733a2618e55496d072b6aa16ed8ebb7d7e514b72b591ccb7539b0"
+checksum = "dcb89b9beb9d6b984874564a620556003965086e0c30c46b28df0a52a487b973"
 dependencies = [
  "anyhow",
  "game-toolkit-assets",
@@ -782,19 +782,37 @@ dependencies = [
 ]
 
 [[package]]
-name = "game-toolkit-dosvideo"
-version = "0.2.2"
+name = "game-toolkit-dosaudio"
+version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39a816268090df4e9fe7df4136d41f961240375225e3d3dfe5a0cb24abaf53bd"
+checksum = "b89d0a96ad414800878cf26f453369cc0bb95ceb49dcde82328930dccc3901e2"
+dependencies = [
+ "game-toolkit-dosbus",
+ "rtrb",
+]
+
+[[package]]
+name = "game-toolkit-dosbus"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "76a15bbc5cc7717fffb6332273b5ede534bb48bd7320dff56290ac0b85a72d6f"
+
+[[package]]
+name = "game-toolkit-dosvideo"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "efe8c2f466f8ecfd964aa4a01f0e4b6425c6b86ea7abdd87794ae9f355c50efe"
 dependencies = [
  "game-toolkit",
+ "game-toolkit-dosaudio",
+ "game-toolkit-dosbus",
 ]
 
 [[package]]
 name = "game-toolkit-gfx"
-version = "0.11.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3cc4fb33137c64ca00c55099595c4f16190780e8d08e8c248489a976d900afed"
+checksum = "53b614c3a3a30a6f57856ba8f28ae269ae146480ed13749c61b0900a05eace4e"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -809,9 +827,9 @@ dependencies = [
 
 [[package]]
 name = "game-toolkit-input"
-version = "0.11.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0337b1a434550c297563dae1d6a8a1f51bc20e299efb16c60dba5d9ba6b72258"
+checksum = "304810f4e9c719746251d4c844017026b87ac9696df0b42bcac4a40441489bc1"
 dependencies = [
  "gilrs",
  "log",
@@ -1463,9 +1481,9 @@ dependencies = [
 
 [[package]]
 name = "notify"
-version = "8.2.1"
+version = "9.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82f812702fbc75d35416d3f884e04925be7e9498f4eceea2e24ba34559284674"
+checksum = "5482d5bd11b91a337521980e5d52fe115bdccfb4c217099daaf0abd69159dc4e"
 dependencies = [
  "bitflags 2.11.1",
  "inotify",
@@ -1478,13 +1496,14 @@ dependencies = [
  "objc2-core-services",
  "walkdir",
  "windows-sys 0.61.2",
+ "xxhash-rust",
 ]
 
 [[package]]
 name = "notify-types"
-version = "2.2.0"
+version = "2.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a437a9308232ce794b1e7fdf540d38ea37efc3c73492640c13b4c8568b8f108"
+checksum = "cbd044e85df3d939d8e32a1c35a3b737c7d0a4eeb7acd737bd207644e00f4e5f"
 dependencies = [
  "bitflags 2.11.1",
 ]
@@ -3588,6 +3607,12 @@ name = "xml-rs"
 version = "0.8.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ae8337f8a065cfc972643663ea4279e04e7256de865aa66fe25cec5fb912d3f"
+
+[[package]]
+name = "xxhash-rust"
+version = "0.8.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
 
 [[package]]
 name = "yazi"
