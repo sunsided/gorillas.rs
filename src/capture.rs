@@ -149,7 +149,7 @@ pub fn run(timeline: &Path, out: &Path, options: Options, frames: bool) -> Resul
     presses.sort_by(|a, b| a.0.total_cmp(&b.0));
     shots.sort_by(|a, b| a.0.total_cmp(&b.0));
 
-    let rate = 44_100;
+    let rate = game_toolkit_dosvideo::speaker::SPEAKER_RATE;
     let mut audio = Vec::new();
     let mut held: Vec<(f64, u8)> = Vec::new();
     let (mut pi, mut si) = (0, 0);
@@ -205,7 +205,7 @@ pub fn run(timeline: &Path, out: &Path, options: Options, frames: bool) -> Resul
         if mm.dos.now_ns() <= before {
             mm.advance(1e6);
         }
-        mm.dos.speaker_render(rate, &mut audio);
+        mm.dos.speaker_render(&mut audio);
     }
     std::fs::write(out.join("audio.wav"), wav16(&audio, rate))?;
     Ok(())

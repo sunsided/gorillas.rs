@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- game-toolkit-dosvideo 0.4.0 (game-toolkit 0.13): the PC speaker renders at the crate's fixed
+  44.1 kHz, and the web build no longer requests a missing `assets/manifest.txt` on start.
+
 ## [0.2.1] - 2026-11-08
 
 ### Added
